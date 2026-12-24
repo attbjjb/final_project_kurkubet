@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Планировщик путешествий</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Планировщик путешествий</h1>
+    <p class="subtitle">Выберите город, узнайте погоду и соберите чемодан</p>
+  </header>
+
+  <main class="container">
+    <!-- Левая колонка: город, погода, места -->
+    <div class="col">
+      <section class="card">
+        <h2>Город и погода</h2>
+        <form id="city-form" novalidate>
+          <div class="form-row">
+            <label for="city-input">Город</label>
+            <input id="city-input" type="text" maxlength="60"
+                   placeholder="Например, Москва" autocomplete="off" />
+            <small class="error" id="city-error" role="alert"></small>
+          </div>
+          <button type="submit" class="btn primary">Показать погоду</button>
+        </form>
+        <div id="weather" class="weather" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Достопримечательности</h2>
+        <div id="places-status" class="status" aria-live="polite"></div>
+        <ul id="places-list" class="places-list"></ul>
+      </section>
+    </div>
+
+    <!-- Правая колонка: чек-лист, заметки -->
+    <div class="col">
+      <section class="card">
+        <h2>Чек-лист вещей</h2>
+        <form id="pack-form" novalidate>
+          <div class="form-row inline">
+            <input id="pack-input" type="text" maxlength="60"
+                   placeholder="Например, Паспорт" autocomplete="off" />
+            <button type="submit" class="btn primary">Добавить</button>
+          </div>
+          <small class="error" id="pack-error" role="alert"></small>
+        </form>
+        <ul id="pack-list" class="pack-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Заметки о поездке</h2>
+        <textarea id="notes" rows="6" maxlength="1000"
+                  placeholder="Отели, билеты, идеи..."></textarea>
+        <div class="notes-footer">
+          <small id="notes-saved" class="status"></small>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
